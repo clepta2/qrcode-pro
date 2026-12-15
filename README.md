@@ -1,11 +1,12 @@
 # ▦ QR Code & Código de Barras Pro API • QR ISO 18004, EAN, Code 128 e Boleto em SVG
 
-> **API e SDK oficial na borda Cloudflare Anycast (<2ms) para gerar QR Codes (texto, URL, Wi-Fi, WhatsApp, e-mail, localização e vCard) e códigos de barras (EAN-13, EAN-8, UPC-A, Code 128, ITF, ITF-14 e boleto FEBRABAN) em SVG vetorial. O código é nativo, sem dependências.**
+> **API e SDK oficial na borda Cloudflare para gerar QR Codes (texto, URL, Wi-Fi, WhatsApp, e-mail, localização e vCard) e códigos de barras (EAN-13, EAN-8, UPC-A, Code 128, ITF, ITF-14 e boleto FEBRABAN) em SVG vetorial. O código é nativo, sem dependências.**
 
-[![Status](https://img.shields.io/badge/Status-Produção%20Tier--1-success.svg)](#)
-[![Infra](https://img.shields.io/badge/Infra-Cloudflare%20Workers%20Anycast-orange.svg)](#)
-[![Deps](https://img.shields.io/badge/Depend%C3%AAncias-0-blue.svg)](#)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+[![CI](https://github.com/clepta2/qrcode-pro/actions/workflows/ci.yml/badge.svg)](https://github.com/clepta2/qrcode-pro/actions/workflows/ci.yml)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ESM-yellow.svg)](#)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-orange.svg)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-blue.svg)](package.json)
 
 ---
 
@@ -15,7 +16,7 @@
 2. **Tipos prontos**: Wi-Fi, WhatsApp, e-mail, telefone, SMS, localização e vCard.
 3. **Códigos de barras**: EAN-13, EAN-8, UPC-A (com dígito verificador GS1 calculado e validado), Code 128 (subconjuntos B e C automáticos), ITF, ITF-14 e boleto.
 4. **Boleto FEBRABAN**: converte a linha digitável (47 dígitos) para o código de barras (44 dígitos) e gera o ITF.
-5. **Saída em SVG** com um único `<path>`, pronta para impressão em qualquer escala. Temas da Ponte, cores e estilos de módulo configuráveis.
+5. **Saída em SVG** com um único `<path>`, pronta para impressão em qualquer escala. Temas, cores e estilos de módulo configuráveis.
 
 ### Verificação
 

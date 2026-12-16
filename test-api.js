@@ -144,10 +144,10 @@ await t('HTTP QR com logo central SVG e elevação automática para ECC H', asyn
   assert.ok(svg.includes('<rect'), 'Caixa central de isolamento presente');
 });
 
-await t('HTTP /health lista formatos e tipos', async () => {
+await t('HTTP /health mínimo (sem catálogo/plano)', async () => {
   const b = await (await call('/health')).json();
   assert.equal(b.ok, true);
-  assert.ok(b.formatosBarras.ean13 && b.tiposQr.includes('wifi'));
+  assert.equal(b.formatosBarras, undefined);
 });
 
 await t('HTTP QR SVG por GET e POST', async () => {
@@ -206,4 +206,17 @@ await t('HTTP erros: 400 conteúdo ausente/grande/formato inválido e 404', asyn
   assert.equal((await call('/api/nada')).status, 404);
 });
 
+
+
+await t('HTTP 405 + Allow/no-store e chave falsa sem elevação (limite 30)', async () => {
+  for (const method of ['PUT', 'DELETE', 'PATCH']) {
+    const r = await call('/health', { method, headers: { 'CF-Connecting-IP': '203.0.113.10' } });
+    assert.equal(r.status, 405, method);
+    assert.equal(r.headers.get('allow'), 'GET, POST, OPTIONS');
+    assert.ok((r.headers.get('cache-control') || '').includes('no-store'));
+  }
+  const falsa = await call('/health', { headers: { 'CF-Connecting-IP': '203.0.113.11', 'x-api-key': 'qr_master_falsa', Authorization: 'Bearer qr_pro_falsa' } });
+  assert.equal(falsa.status, 200);
+  assert.equal(falsa.headers.get('x-ratelimit-limit'), '30');
+});
 console.log(`\n🎉 Todos os ${pass} testes de API do QR Code Pro passaram!`);

@@ -2,7 +2,7 @@
   "name": "qrcode-pro",
   "version": "1.0.0",
   "type": "module",
-  "description": "API e SDK Oficial de QR Code (ISO/IEC 18004) e Códigos de Barras (EAN-13, EAN-8, UPC-A, Code 128, ITF-14 e boleto FEBRABAN) em SVG vetorial, 100% nativo e sem dependências, na borda Cloudflare Anycast (<2ms).",
+  "description": "API e SDK de QR Code (ISO/IEC 18004) e códigos de barras (EAN-13, EAN-8, UPC-A, Code 128, ITF-14 e boleto FEBRABAN) em SVG vetorial, sem dependências, em Cloudflare Workers.",
   "main": "qrcode-pro.js",
   "module": "qrcode-pro.js",
   "scripts": {

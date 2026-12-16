@@ -12,6 +12,7 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Expose-Headers': 'X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After',
   'Access-Control-Max-Age': '86400',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -44,7 +45,7 @@ function aplicarRateLimit(keyId, config) {
     return { ok: false, error: 'RATE_LIMIT_EXCEEDED', message: `Limite público de ${config.rpm} RPM excedido.`, resetEmSegundos: Math.ceil((m.resetAt - now) / 1000) };
   }
   d.count++; m.count++;
-  return { ok: true, rpmRestante: Math.max(0, config.rpm - m.count) };
+  return { ok: true, rpmRestante: Math.max(0, config.rpm - m.count), resetAt: m.resetAt };
 }
 
 function json(data, status = 200, extra = {}) {
@@ -169,8 +170,8 @@ export default {
     if (request.method !== 'GET' && request.method !== 'POST') return json({ ok: false, erro: 'METODO_NAO_PERMITIDO' }, 405, { Allow: 'GET, POST, OPTIONS', 'Cache-Control': 'no-store' });
     if (url.search.length > 4096) return json({ ok: false, erro: 'QUERY_MUITO_GRANDE' }, 414, { 'Cache-Control': 'no-store' });
     const rate = aplicarRateLimit(bucketPorIp(request), LIMITE_PUBLICO);
-    if (!rate.ok) return json(rate, 429, { 'Retry-After': String(rate.resetEmSegundos || 60), 'Cache-Control': 'no-store' });
-    const rh = { 'Cache-Control': 'no-store' };
+    const rh = { 'Cache-Control': 'no-store', 'X-RateLimit-Limit': String(LIMITE_PUBLICO.rpm), 'X-RateLimit-Remaining': String(rate.ok ? rate.rpmRestante : 0), 'X-RateLimit-Reset': String(Math.ceil((rate.resetAt || (Date.now() + (rate.resetEmSegundos || 60) * 1000)) / 1000)) };
+    if (!rate.ok) return json(rate, 429, { ...rh, 'Retry-After': String(rate.resetEmSegundos || 60) });
 
     try {
       const p = await lerParametros(request, url);

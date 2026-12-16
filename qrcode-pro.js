@@ -9,21 +9,14 @@
 
 export class QrCodePro {
   static baseUrl = 'https://qrcode-pro-api.maputo2.workers.dev';
-  static apiKey = '';
 
-  /** @param {{ apiKey?: string, baseUrl?: string }} config */
+  /** @param {{ baseUrl?: string }} config — sem chave de API. */
   static configure(config = {}) {
     if (config.baseUrl) this.baseUrl = config.baseUrl.replace(/\/$/, '');
-    if (config.apiKey) this.apiKey = config.apiKey;
   }
 
   static _headers() {
-    const h = { 'User-Agent': 'QrCodePro-SDK/1.0.0' };
-    if (this.apiKey) {
-      h['Authorization'] = `Bearer ${this.apiKey}`;
-      h['x-api-key'] = this.apiKey;
-    }
-    return h;
+    return { 'User-Agent': 'QrCodePro-SDK/1.0.0' };
   }
 
   static _qs(params) {
